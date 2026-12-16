@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/*
+ * The project's own typeface, as in the original. The three files were raw
+ * ~950 KiB TrueType; they are now subset to the glyphs the interface can show
+ * and served as WOFF2 (about 35 KiB each). The .ttf files are kept beside them
+ * as the fallback source for anything that cannot read WOFF2.
+ */
+@font-face { font-family: 'Segoe UI'; font-weight: 400; font-style: normal; font-display: swap; src: url('../fonts/segoeui.woff2') format('woff2'), url('../fonts/segoeui.ttf') format('truetype'); }
+@font-face { font-family: 'Segoe UI'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/seguisb.woff2') format('woff2'), url('../fonts/seguisb.ttf') format('truetype'); }
+@font-face { font-family: 'Segoe UI'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/segoeuib.woff2') format('woff2'), url('../fonts/segoeuib.ttf') format('truetype'); }
+
+@theme inline {
+  --font-sans: 'Segoe UI', 'Segoe UI Variable', system-ui, -apple-system, Arial, Helvetica, sans-serif;
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-stripe: var(--stripe);
+  --color-hover: var(--hover);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-wash: var(--danger-wash);
+  --color-rural: var(--rural);
+  --color-superfive: var(--superfive);
+  --color-rail: var(--rail);
+  --color-rail-line: var(--rail-line);
+  --shadow-panel: 0 2px 6px rgb(0 0 0 / 20%);
+}
+
+/* Colours lifted from the original stylesheets */
+:root {
+  --page: #f3fdff;
+  --ink: #0d0d0d;
+  --ink-soft: #565656;
+  --line: #cfd6da;
+  --stripe: #f0f0f0;
+  --hover: #f2f8ff;
+  --primary: #0067b8;
+  --primary-dark: #005ea6;
+  --success: #3f7d20;
+  /* Text-only steps of the same two hues. The originals are kept for fills, rules
+     and figures; these darker inks are what small text uses, because #3f7d20 on a
+     striped row measures 4.42:1 and #d90000 on the red wash measures 4.45:1. */
+  --success-ink: #2f6a17;
+  --danger: #d90000;
+  --danger-ink: #b00000;
+  --danger-wash: #ffe5e5;
+  --rural: #ee0000;
+  --superfive: #1b1b1b;
+  --rail: #262828;
+  --rail-line: #2d2d36;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, [role='button'], summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-thumb { background-color: rgba(0, 0, 0, 0.8); }
+  ::-webkit-scrollbar-thumb:hover { background: #555; }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /*
+   * The faint "STATEMENT" over the billing statement. It is decoration: the same
+   * words are the real heading just below it, and at 10% ink it cannot meet
+   * 4.5:1, so it is drawn rather than written as text.
+   */
+  .statement-watermark::before {
+    content: 'Statement';
+    display: block;
+    padding-block: 1.25rem 0.25rem;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink) 10%, transparent);
+    user-select: none;
+  }
+}
+
+/* Print: only the billing statement */
+@media print {
+  body * { visibility: hidden !important; }
+  #statement-print, #statement-print * { visibility: visible !important; }
+  #statement-print { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0 !important; box-shadow: none !important; }
+  .no-print { display: none !important; }
+}
+
+/* Card sliding towards the reader, drawn in scan-graphic.js */
+@keyframes scan-tap {
+  0%, 100% { transform: translateX(0); }
+  45%, 60% { transform: translateX(-13px); }
+}
+@keyframes scan-wave {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+/*
+ * Everything that moves stops when the reader asks for less motion: the sign-in
+ * photo cross-fade, the scan graphic, the loading placeholder and the card lift.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* The sign-in photos stop cycling in pages/signin.js, so only the first loads. */
+  [data-lift]:hover,
+  [data-lift]:focus-visible { transform: none !important; }
+}

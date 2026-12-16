@@ -2,10 +2,7 @@ import { createSlice } from '@reduxjs/toolkit'
 
 const menuSlice = createSlice({
   name: 'menu',
-  initialState: {
-    menu: '1',
-  },
-
+  initialState: { menuChoice: '1' },
   reducers: {
     SET_MENU_CHOICE(state, action) {
       state.menuChoice = action.payload
