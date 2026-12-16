@@ -1,30 +1,60 @@
 # Automated Bus Alley Management System using RFID
 ---
 
-## Login Page
-![245134821-a490823a-cf3f-4d8c-8ea3-0d39c0fa0640](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/c40a6d06-c589-4334-a0dc-95ac997a211f)
+The management system for a bus terminal: RFID cards identify each bus at the gate, the system
+records every departure, and the terminal's fees are worked out from those records.
 
+The web interface was rebuilt in December 2026. The hardware, the readers and the records are the
+same ones.
 
-## Authenticated RFID Cards Page
-![245135104-8c21512e-8e29-4fd1-9b68-9ce0f577e9b9](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/b4089c5c-63c1-49aa-b015-656cbbf6b84b)
-![245135149-524467f1-0c86-4d02-9feb-12352ffc54ce](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/4bb39db0-26a6-48b9-be52-26371261f757)
+## Authenticated RFID cards
 
+Every card the terminal has issued, with the bus it belongs to, its plate and when it was
+registered. The counts along the top are the cards in service and the buses at the gate.
 
-## Data Analytics Page
-![245135276-22043c63-461f-4b0f-8c02-1bc4167c8522](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/7de4b380-050c-4e79-83d1-ad2a00500bd4)
+![Authenticated cards](docs/screenshots/cards.jpg)
 
+The same list as a table, which sorts, filters by company and date, and searches.
 
-## Bus Departed Records Page
-![245135380-505fcab7-7309-453d-8376-e00d31a160c3](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/a01f9e93-825e-407f-802a-594225ff6314)
+![Authenticated cards, as a table](docs/screenshots/cards-table.jpg)
 
+A new card is added by holding it against the admin reader; the page fills the card ID in as it is
+scanned.
 
-## Compute Revenue Page
-![245135586-c4f8c218-2197-46a0-9754-95ab89ef5873](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/b6dfc9ff-f43a-4847-941f-3211ff42b5f6)
-![245135484-0e5d2454-c5c3-49f2-bbe5-b5acf704d4c1](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/4657545b-f3ac-4bc2-96b0-7c2c23019133)
+![Adding a card](docs/screenshots/add-card.jpg)
 
+## Data analytics
 
-## Saved Billing Statements Files Page
-![245135691-0f99ac2e-aacb-401d-ab7d-e65f4b5cca92](https://github.com/DarwinCamahalan/bus-alley-rfid-system/assets/120079195/46874ba2-9a76-4715-83f8-79f03618b8b1)
+Departures and fees per month, the share of the terminal taken by each company, and the busiest
+buses of the year.
+
+![Data analytics](docs/screenshots/analytics.jpg)
+
+## Bus departed records
+
+Every departure the gate recorded, with the time, the company, the plate, the card and the fee.
+
+![Departed buses](docs/screenshots/departed.jpg)
+
+Filtered to one company, with the totals following the filter.
+
+![Departed buses, filtered](docs/screenshots/departed-search.jpg)
+
+## Compute revenue
+
+A company and a month give the departures, the fee per bus and the total, ready to print.
+
+![Compute revenue](docs/screenshots/revenue.jpg)
+
+The statement it prints, itemised by departure.
+
+![Billing statement](docs/screenshots/statement.jpg)
+
+## Saved billing statements
+
+Every statement the terminal has produced, kept as a PDF.
+
+![Billing statement files](docs/screenshots/billing-files.jpg)
 
 ---
 
